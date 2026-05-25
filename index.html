@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Women Before Me — Puneet Kour</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f3ee;
+    --warm-white: #faf8f5;
+    --ink: #1a1612;
+    --muted: #8a7f74;
+    --gold: #c9a84c;
+    --rust: #a85c3a;
+    --deep: #2c1810;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    background: linear-gradient(160deg, #1a1612 0%, #2c1810 40%, #3d2415 70%, #1a1612 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(168,92,58,0.06) 0%, transparent 50%);
+  }
+
+  .hero-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--warm-white);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1.2s ease 0.2s both;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: rgba(247,243,238,0.5);
+    text-transform: uppercase;
+    animation: fadeUp 1.2s ease 0.4s both;
+    margin-bottom: 3rem;
+  }
+
+  .hero-names {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 1.2s ease 0.6s both;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    opacity: 0.8;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-name span {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: rgba(247,243,238,0.4);
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: fadeUp 1.2s ease 1s both, pulse 2s ease 2s infinite;
+  }
+
+  .scroll-indicator::after {
+    content: '↓';
+    color: rgba(201,168,76,0.5);
+    font-size: 1.2rem;
+  }
+
+  /* Content */
+  .content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .intro-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 4rem;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    position: relative;
+  }
+
+  .intro-quote::before {
+    content: '"';
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute;
+    top: 0.5rem;
+    left: 1rem;
+    line-height: 1;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Chapter */
+  .chapter {
+    margin-bottom: 5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .chapter.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .chapter-number {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+  }
+
+  .chapter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .chapter-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  .chapter p {
+    font-size: 1.05rem;
+    color: #3a2f25;
+    margin-bottom: 1.5rem;
+    line-height: 1.9;
+  }
+
+  .chapter p:first-of-type::first-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    float: left;
+    line-height: 0.8;
+    margin-right: 0.1em;
+    margin-top: 0.1em;
+    color: var(--rust);
+  }
+
+  .pull-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-style: italic;
+    color: var(--rust);
+    border-left: 2px solid var(--gold);
+    padding: 1rem 0 1rem 2rem;
+    margin: 2.5rem 0;
+    line-height: 1.5;
+  }
+
+  /* Science section */
+  .science-section {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 4rem 3rem;
+    margin: 4rem -2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .science-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+
+  .science-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .science-section p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: rgba(247,243,238,0.8);
+    margin-bottom: 1.2rem;
+  }
+
+  .science-section .highlight {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-top: 2rem;
+    line-height: 1.6;
+  }
+
+  /* Names footer */
+  .names-section {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: linear-gradient(180deg, var(--cream) 0%, #ede6db 100%);
+    margin: 0 -2rem;
+  }
+
+  .names-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .names-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .name-entry {
+    text-align: center;
+  }
+
+  .name-entry .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 300;
+    color: var(--deep);
+    letter-spacing: 0.05em;
+  }
+
+  .name-entry .name-meaning {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .name-connector {
+    color: var(--gold);
+    font-size: 1.5rem;
+    opacity: 0.5;
+  }
+
+  /* Closing */
+  .closing {
+    text-align: center;
+    padding: 5rem 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .closing p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-style: italic;
+    color: var(--deep);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .closing-signature {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 3rem;
+  }
+
+  .closing-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-top: 0.5rem;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--deep);
+    text-align: center;
+    padding: 2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: rgba(247,243,238,0.3);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .science-section {
+      padding: 3rem 1.5rem;
+      margin: 3rem -2rem;
+    }
+    .hero-names {
+      gap: 1.2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ornament">A Family Story · Jammu Kashmir to Australia</div>
+  <h1 class="hero-title">
+    The Women
+    <span>Before Me</span>
+  </h1>
+  <p class="hero-subtitle">Four generations · One lineage · One womb</p>
+  <div class="hero-names">
+    <div class="hero-name">
+      Bhajan Kour
+      <span>Great grandmother</span>
+    </div>
+    <div class="hero-name" style="color:rgba(201,168,76,0.5);">·</div>
+    <div class="hero-name">
+      Ranjeet Kour
+      <span>Grandmother</span>
+    </div>
+    <div class="hero-name" style="color:rgba(201,168,76,0.5);">·</div>
+    <div class="hero-name">
+      Puneet Kour
+      <span>Mother</span>
+    </div>
+    <div class="hero-name" style="color:rgba(201,168,76,0.5);">·</div>
+    <div class="hero-name">
+      Jasmaira Kour
+      <span>Daughter</span>
+    </div>
+  </div>
+  <div class="scroll-indicator"></div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="content">
+
+  <div class="intro-quote">
+    Before I was born, I already existed. I was inside my mother, who was inside her mother, who crossed a burning border at the age of twelve with nothing but the will to survive.
+  </div>
+
+  <!-- CHAPTER 1: BHAJAN KOUR -->
+  <article class="chapter" id="ch1">
+    <div class="chapter-number">Chapter One</div>
+    <h2 class="chapter-name">Bhajan Kour</h2>
+    <p class="chapter-title">The Song That Survived · Born circa 1935 · Pakistan</p>
+    <div class="chapter-divider"></div>
+
+    <p>She was twelve years old when they told her to leave. No warning. No time. Just — go. It was 1947, and the world she had always known was being split in two. The partition of India and Pakistan was not just a line drawn on a map. It was a knife drawn through families, through villages, through everything ordinary people had ever built.</p>
+
+    <p>Bhajan Kour left with her mother beside her and her sick brother on her back. She carried him. A twelve year old girl, crossing a border on foot, carrying a dying child through chaos and heat and violence, while the world burned around her.</p>
+
+    <div class="pull-quote">
+      She saw piles of bodies. She saw the flames where they burned the dead. People died from something as simple as having no salt. She saw all of this at twelve years old and she kept walking.
+    </div>
+
+    <p>Her brother did not make it. He died at the camps. She arrived in Jammu with her mother, with grief, with nothing else. No house. No land. No certainty. Just life — raw, stubborn, impossible life.</p>
+
+    <p>The government gave them land. And Bhajan Kour built. She raised six children. She created something from rubble that would one day be worth lakhs. She buried three of her sons. She was betrayed by grandchildren who took their inheritance and disappeared. She became bedridden in 2022.</p>
+
+    <p>And still — she does her exercises every morning. She sits up by herself. She is not ready to stop. A woman in her nineties, who carried the dead on her back at twelve, still refusing to give in. Her name means devotional song. She has been singing since before anyone thought to listen.</p>
+  </article>
+
+  <!-- CHAPTER 2: RANJEET KOUR -->
+  <article class="chapter" id="ch2">
+    <div class="chapter-number">Chapter Two</div>
+    <h2 class="chapter-name">Ranjeet Kour</h2>
+    <p class="chapter-title">The Warrior Who Won · Born circa 1970 · Jammu</p>
+    <div class="chapter-divider"></div>
+
+    <p>Ranjeet Kour grew up in the house her mother built on land that was given to survivors. She married at twenty. Had her first daughter at twenty one. Her second daughter — me — a year and a half later. Her husband was in the army, rarely home. And so she did what the women in her family have always done. She built.</p>
+
+    <p>From seven hundred rupees a month she saved. She bought land. She constructed a home. She raised two daughters mostly alone while her husband served far away. When her family needed a son she took in her brother's third child as her own and loved him without condition. That love was not returned by everyone around her.</p>
+
+    <div class="pull-quote">
+      People talk. They always talk. Especially about women who are capable, who are independent, who do not need permission to survive.
+    </div>
+
+    <p>When things became dangerous she made the decision that took real courage — she left. In a time and place where divorce was shame, where a woman alone with two daughters was a target for judgment, she chose safety over silence. She chose her daughters over what people would say.</p>
+
+    <p>Later she remarried. Another bold step in a world that did not easily forgive bold women. And then she turned outward. She spent her life serving her community — taking cases to police stations, refusing to allow bribery, fighting for ordinary people without ever charging a single rupee. She followed the National Conference party not out of blind loyalty but because she believed in something. She sat with political leaders. She watched them up close. She never became like them.</p>
+
+    <p>When I gave birth to my daughter on the other side of the world she got on a plane and came. She cooked for me while I recovered. She held my newborn while I slept. Her name means victorious in battle. Every single day of her life has proven it.</p>
+  </article>
+
+  <!-- CHAPTER 3: PUNEET KOUR -->
+  <article class="chapter" id="ch3">
+    <div class="chapter-number">Chapter Three</div>
+    <h2 class="chapter-name">Puneet Kour</h2>
+    <p class="chapter-title">The One Who Crossed Oceans · Born 1992 · Jammu Kashmir</p>
+    <div class="chapter-divider"></div>
+
+    <p>I grew up watching strong women and somehow still doubted myself. I was rebellious in ways that looked like destruction but were really just too much energy in too small a space. I fought for things. I fought for engineering school in Chandigarh when nobody wanted me to go. I fought for the life I could see even when nobody else could see it with me.</p>
+
+    <p>I was an average student. I struggled to make close friends. I had a fire in me that nobody quite knew what to do with — least of all me. But I never stopped moving forward. I got my engineering. I built a career. I found my way into cybersecurity — a field that rewards exactly the kind of mind that questions everything, that finds the gaps, that refuses to accept what it is told without looking behind it.</p>
+
+    <div class="pull-quote">
+      I moved to Australia. I built a life here from scratch the way my great grandmother built a life in Jammu — starting with almost nothing except will.
+    </div>
+
+    <p>I have a husband who supports me. A sister who lives with us and holds everything together on the hard days. A family spread across oceans who loves us fiercely across the distance. I work full time. I still breastfeed my daughter. I read her five books every night. I have not given her a screen. I taught her the word for every part of her body and I taught her that her no means something.</p>
+
+    <p>I am not a perfect woman. I am a woman who paid attention to what the women before me survived — and decided that my daughter would start somewhere entirely different. Somewhere safe. Somewhere loud. Somewhere free.</p>
+  </article>
+
+  <!-- SCIENCE SECTION -->
+  <div class="science-section">
+    <h2>We Were Always Inside Each Other</h2>
+    <p>There is a fact about human biology that I think about often. When a baby girl is formed in the womb, she is born already carrying all the eggs she will ever have. Every egg already exists inside her before she takes her first breath.</p>
+    <p>This means that when my great grandmother Bhajan Kour was pregnant with my grandmother Ranjeet Kour — I was already there. A tiny possibility, waiting inside my mother who was waiting inside hers. And when I carried my daughter Jasmaira Kour, she too had already arrived in some essential way before the world even knew her name.</p>
+    <p>We were never separate. We were always one continuous thing. Bhajan Kour carried all of us across that border in 1947. Every step she took toward survival, she took for us too — for daughters and granddaughters who did not yet exist but were already, in the most literal biological sense, inside her.</p>
+    <div class="highlight">
+      She did not just survive for herself. She survived for me. She survived for Jasmaira. She survived for women whose names she will never know but whose lives began, in some small cellular way, inside her twelve year old body on that walk across the border.
+    </div>
+  </div>
+
+  <!-- CHAPTER 4: JASMAIRA KOUR -->
+  <article class="chapter" id="ch4">
+    <div class="chapter-number">Chapter Four</div>
+    <h2 class="chapter-name">Jasmaira Kour</h2>
+    <p class="chapter-title">The Beloved Glory · Born 30 April 2024 · Australia</p>
+    <div class="chapter-divider"></div>
+
+    <p>She is two years old. She counts to sixteen. She looked at a birthday cap one afternoon and said triangle. She looked at the pipes under the kitchen sink and said water spout — connecting a word from a nursery rhyme to a real object in the real world entirely on her own. She sees zeros in rubber bands. She puts her dolls to sleep and whispers shh.</p>
+
+    <p>She has never watched television. She has never held a tablet. She spends her days in the kitchen with me, kneading dough and mixing pancake batter. She goes to daycare where they promoted her to be with older children because she was too far ahead for her own age group. She walked into a room full of strangers recently and held their hands and said hello. She played tag with boys three times her age and size and did not hesitate for a second.</p>
+
+    <div class="pull-quote">
+      She does not know yet what she carries. She does not know about the border crossing or the bodies in the flames or the divorce that took courage or the oceans that were crossed for her to be born free.
+    </div>
+
+    <p>But she knows her great grandmother's voice. When she is on a video call and someone says Baji — she lights up immediately. She knows. Not in words yet. In something older than words.</p>
+
+    <p>Jasmaira means beloved glory. She is the song that Bhajan Kour began singing in 1947, still playing. She is what Ranjeet Kour was fighting for when she chose herself. She is why I crossed my own oceans and built my own life and refused to accept anything less than the one I wanted.</p>
+
+    <p>She is not the end of this story. She is the beginning of the next one. And one day she will write her own chapter — for the daughters already waiting, in the most miraculous biological way, inside her.</p>
+  </article>
+
+</main>
+
+<!-- NAMES SECTION -->
+<section class="names-section">
+  <h2>Four names. One lineage. One unbroken line.</h2>
+  <div class="names-list">
+    <div class="name-entry">
+      <div class="name">Bhajan Kour</div>
+      <div class="name-meaning">The Devotional Song · b. circa 1935</div>
+    </div>
+    <div class="name-connector">↓</div>
+    <div class="name-entry">
+      <div class="name">Ranjeet Kour</div>
+      <div class="name-meaning">The Victorious Warrior · b. circa 1970</div>
+    </div>
+    <div class="name-connector">↓</div>
+    <div class="name-entry">
+      <div class="name">Puneet Kour</div>
+      <div class="name-meaning">The Pure One · b. 1992</div>
+    </div>
+    <div class="name-connector">↓</div>
+    <div class="name-entry">
+      <div class="name">Jasmaira Kour</div>
+      <div class="name-meaning">The Beloved Glory · b. 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <p>I used to think strength was something you were born with or you weren't. Now I know it is something that is passed down — through blood, through bone, through the stories we tell and the ones we survive.</p>
+  <p>I come from women who did not have the luxury of giving up. And because they didn't — neither do I. Neither will she.</p>
+  <p>This is for Baji, who is still doing her exercises. This is for my mother, who never stopped fighting for ordinary people. This is for every woman who built something from nothing and handed it forward without asking for credit.</p>
+  <p>We were always inside each other. We will always be.</p>
+
+  <div class="closing-signature">Written with love by</div>
+  <div class="closing-name">Puneet Kour</div>
+</section>
+
+<footer>
+  © The Women Before Me · Puneet Kour · Jammu Kashmir → Australia
+</footer>
+
+<script>
+  // Scroll animation for chapters
+  const chapters = document.querySelectorAll('.chapter');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  chapters.forEach(ch => observer.observe(ch));
+</script>
+
+</body>
+</html>
